@@ -10,8 +10,8 @@
 #   scripts/check-go-coverage.sh coverage.out
 set -euo pipefail
 
-readonly MIN_TOTAL=80
-readonly MIN_PER_FILE=50
+readonly MIN_TOTAL=90
+readonly MIN_PER_FILE=70
 readonly NEXT_TOTAL=90
 readonly NEXT_PER_FILE=70
 
