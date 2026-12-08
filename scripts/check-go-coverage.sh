@@ -14,6 +14,7 @@ readonly MIN_TOTAL=90
 readonly MIN_PER_FILE=70
 readonly NEXT_TOTAL=90
 readonly NEXT_PER_FILE=70
+readonly MOST_UNCOVERED_LISTED=10
 
 profile="${1:?uso: check-go-coverage.sh <coverage.out>}"
 [[ -s "${profile}" ]] || {
@@ -24,7 +25,7 @@ profile="${1:?uso: check-go-coverage.sh <coverage.out>}"
 # Un mismo bloque aparece una vez por paquete de test que lo mide: cuenta como cubierto si
 # alguno lo ejecutó, y sus sentencias se suman una sola vez.
 awk -v min_total="${MIN_TOTAL}" -v min_file="${MIN_PER_FILE}" -v next_total="${NEXT_TOTAL}" \
-  -v next_file="${NEXT_PER_FILE}" '
+  -v next_file="${NEXT_PER_FILE}" -v most_uncovered_listed="${MOST_UNCOVERED_LISTED}" '
   NR == 1 && /^mode:/ { next }
   {
     block = $1
@@ -59,6 +60,22 @@ awk -v min_total="${MIN_TOTAL}" -v min_file="${MIN_PER_FILE}" -v next_total="${N
     }
     return listed
   }
+  function list_most_uncovered(    file, ranked, order, count, i, j, moved, limit) {
+    count = 0
+    for (file in file_total) {
+      ranked[file] = file_total[file] - file_covered[file]
+      if (ranked[file] > 0) order[++count] = file
+    }
+    for (i = 2; i <= count; i++) {
+      for (j = i; j > 1 && ranked[order[j]] > ranked[order[j - 1]]; j--) {
+        moved = order[j]; order[j] = order[j - 1]; order[j - 1] = moved
+      }
+    }
+    limit = count < most_uncovered_listed ? count : most_uncovered_listed
+    for (i = 1; i <= limit; i++) {
+      printf "  %s: %d sin cubrir (%s)\n", order[i], ranked[order[i]], uncovered_lines(order[i])
+    }
+  }
   END {
     for (block in statements) {
       file = block
@@ -86,8 +103,14 @@ awk -v min_total="${MIN_TOTAL}" -v min_file="${MIN_PER_FILE}" -v next_total="${N
       }
     }
     percent = 100 * total_covered / total
-    printf "Cobertura de sentencias: %.1f %% (mínimo %d %%)\n", percent, min_total
-    if (percent < min_total) failed = 1
+    printf "Cobertura de sentencias: %.2f %% (mínimo %d %%)\n", percent, min_total
+    if (percent < min_total) {
+      failed = 1
+      needed = total * min_total / 100 - total_covered
+      missing = int(needed) < needed ? int(needed) + 1 : int(needed)
+      printf "Sentencias cubiertas que faltan: %d. Los archivos con más sin cubrir:\n", missing
+      list_most_uncovered()
+    }
     if (percent < next_total) printf "vara siguiente (QS-303): total por debajo de %d %%\n", next_total
     exit failed
   }
