@@ -147,8 +147,21 @@ func tupleTypes(tuple *types.Tuple) []types.Type {
 	return found
 }
 
+// genericCallee es la función de una llamada instanciada (NewAudited[T](pool)): sin esto, el
+// constructor genérico no se reconocía como constructor y pasarle el pool contaba como consulta.
+func genericCallee(expression ast.Expr) ast.Expr {
+	switch instantiated := expression.(type) {
+	case *ast.IndexExpr:
+		return ast.Unparen(instantiated.X)
+	case *ast.IndexListExpr:
+		return ast.Unparen(instantiated.X)
+	default:
+		return expression
+	}
+}
+
 func calledFunction(info *types.Info, call *ast.CallExpr) *types.Func {
-	switch callee := ast.Unparen(call.Fun).(type) {
+	switch callee := genericCallee(ast.Unparen(call.Fun)).(type) {
 	case *ast.Ident:
 		function, isFunction := info.Uses[callee].(*types.Func)
 		if isFunction {

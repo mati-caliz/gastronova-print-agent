@@ -104,6 +104,10 @@ linters:
         # Los imports con nombre los ordena y valida gci.
         - name: imports-blocklist
           disabled: true
+        # Duplica a errcheck, que sí sabe qué escrituras no fallan por contrato (strings.Builder,
+        # bytes.Buffer, hash.Hash): desde golangci-lint 2.16 marcaba esas y no agregaba nada.
+        - name: unhandled-error
+          disabled: true
   exclusions:
     generated: strict
     presets: []

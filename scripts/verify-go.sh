@@ -20,10 +20,14 @@
 # GO_VERIFY_TESTS=false saca los tests: es para un módulo cuyos tests de integración necesitan la
 # base que levanta el gate del repo.
 set -euo pipefail
+shopt -s inherit_errexit
 
-readonly GOLANGCI_IMAGE="golangci/golangci-lint:v2.15.0@sha256:fbfcfd12a6f8d7f1b97b3362ca80fc2a244d46863148c73cb88e7793af96c481"
+readonly GOLANGCI_IMAGE="golangci/golangci-lint:v2.16.0@sha256:8e228091f8898f4c47250baee41ec2a45efe3a4e8d34872a3d041b05ce86ff93"
 readonly GOVULNCHECK_VERSION="v1.9.0"
 readonly MEMORY_LIMIT="1500m"
+# El GC de Go no ve el tope del contenedor: sin este límite blando, golangci-lint 2.16 sobre la api
+# de gastronova crecía hasta que el kernel lo mataba en vez de recolectar antes.
+readonly GO_MEMORY_SOFT_LIMIT="1200MiB"
 readonly CACHE_VOLUME="go-quality-cache"
 readonly VERIFY_CGROUP="builds.slice"
 
@@ -90,5 +94,5 @@ docker run --rm -m "${MEMORY_LIMIT}" --cgroup-parent="${VERIFY_CGROUP}" --log-dr
   -v "${module_dir}:/src" -w /src \
   -v "${CACHE_VOLUME}:/cache" \
   -e GOMODCACHE=/cache/mod -e GOCACHE=/cache/build -e GOLANGCI_LINT_CACHE=/cache/golangci \
-  -e GOFLAGS=-mod=readonly -e GOTOOLCHAIN=local \
+  -e GOFLAGS=-mod=readonly -e GOTOOLCHAIN=local -e GOMEMLIMIT="${GO_MEMORY_SOFT_LIMIT}" \
   "${GOLANGCI_IMAGE}" sh -euc "${gate}"
