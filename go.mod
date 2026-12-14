@@ -6,5 +6,5 @@ toolchain go1.27.5
 
 require (
 	github.com/alexbrainman/printer v0.0.0-20200912035444-f40f26f0bdeb
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 )
