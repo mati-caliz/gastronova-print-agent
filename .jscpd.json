@@ -45,6 +45,7 @@
     "**/test-database.mts",
     "**/scripts/check-coverage.mjs",
     "**/scripts/run-tests.mjs",
+    "**/scripts/test-changes.mjs",
     "**/scripts/test-coverage.mjs",
     "**/scripts/test-database.mjs",
     "**/scripts/test-preload.mjs",
