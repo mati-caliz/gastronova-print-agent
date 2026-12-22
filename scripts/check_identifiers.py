@@ -149,7 +149,7 @@ def typescript_identifiers(repo: Path, files: list[Path]) -> dict[Path, set[str]
     for file in files:
         package = typescript_package(repo, file)
         if package is None:
-            sys.exit(f"{file}: no hay typescript instalado en el repo; corré pnpm install")
+            sys.exit(f"{file}: no hay typescript instalado en el repo; corré bun install")
         by_package[package].append(file)
     script = Path(__file__).with_name("identifiers.mjs")
     names: dict[Path, set[str]] = defaultdict(set)
@@ -191,8 +191,8 @@ def identifiers_by_file(repo: Path, files: list[Path]) -> dict[Path, set[str]]:
 def unknown_words(repo: Path, words: set[str]) -> set[str]:
     result = subprocess.run(
         [
-            executable("pnpm"),
-            "dlx",
+            executable("bun"),
+            "x",
             f"cspell@{CSPELL_VERSION}",
             "--no-progress",
             "--no-summary",

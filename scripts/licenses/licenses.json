@@ -24,9 +24,13 @@
   "packages": {
     "@img/sharp-libvips-linux-x64": "LGPL-3.0-or-later: libvips va como biblioteca dinámica aparte, que se puede reemplazar sin tocar nuestro código",
     "@img/sharp-libvips-linuxmusl-x64": "LGPL-3.0-or-later: libvips va como biblioteca dinámica aparte, que se puede reemplazar sin tocar nuestro código",
+    "@visx/vendor": "MIT e ISC, declaradas como «MIT and ISC», que no es una expresión SPDX",
+    "codec-parser": "LGPL-3.0-or-later: se usa como biblioteca sin modificarla, lo que la LGPL permite",
+    "elkjs": "EPL-2.0: copyleft por archivo; lo trae Prisma Studio, adentro del CLI de migraciones, sin modificar",
     "github.com/eclipse/paho.mqtt.golang": "EPL-2.0: copyleft por archivo, como la MPL-2.0; se usa como biblioteca sin modificar sus archivos",
     "psycopg2": "LGPL-3.0 con excepción de OpenSSL: se usa como biblioteca sin modificarla, lo que la LGPL permite",
     "psycopg2-binary": "LGPL-3.0 con excepción de OpenSSL: se usa como biblioteca sin modificarla, lo que la LGPL permite",
-    "pypdfium2": "Apache-2.0 o BSD-3-Clause, con PDFium (BSD-3-Clause) adentro: PyPI lo declara en texto libre"
+    "pypdfium2": "Apache-2.0 o BSD-3-Clause, con PDFium (BSD-3-Clause) adentro: PyPI lo declara en texto libre",
+    "qrcode-terminal": "Apache-2.0, declarada como «Apache 2.0», que no es un identificador SPDX"
   }
 }

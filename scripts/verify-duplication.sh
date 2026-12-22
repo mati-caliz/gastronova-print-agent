@@ -9,7 +9,7 @@ readonly JSCPD_VERSION="5.4.3"
 readonly BASELINE_FILE=".jscpd-baseline.json"
 cd "$(dirname "$0")/.."
 
-report="$(pnpm dlx "jscpd@${JSCPD_VERSION}" . --baseline "${BASELINE_FILE}" --reporters console 2>&1 |
+report="$(bunx "jscpd@${JSCPD_VERSION}" . --baseline "${BASELINE_FILE}" --reporters console 2>&1 |
   sed 's/\x1b\[[0-9;]*m//g')"
 clone_count="$(printf '%s\n' "${report}" | sed -n 's/^Found \([0-9]*\) clones.*/\1/p' | tail -1)"
 baseline_count="$(python3 -c 'import json, sys; print(sum(json.load(open(sys.argv[1]))["fingerprints"].values()))' \
@@ -24,7 +24,7 @@ if ((clone_count > baseline_count)); then
 fi
 if ((clone_count < baseline_count)); then
   echo "Bajaste de ${baseline_count} a ${clone_count} clones: actualizá la línea base con" >&2
-  echo "  pnpm dlx jscpd@${JSCPD_VERSION} . --baseline ${BASELINE_FILE} --update-baseline" >&2
+  echo "  bunx jscpd@${JSCPD_VERSION} . --baseline ${BASELINE_FILE} --update-baseline" >&2
   exit 1
 fi
 echo "jscpd: ${clone_count} clones, los mismos de la línea base"

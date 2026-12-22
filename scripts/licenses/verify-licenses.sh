@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Licencias de las dependencias de producción de un repo, contra la lista común de licenses.json
-# (QS-305). Lo corre sync.sh --check con la raíz del repo y su .quality: pnpm por cada lockfile,
+# (QS-305). Lo corre sync.sh --check con la raíz del repo y su .quality: Bun por cada lockfile,
 # Python desde el lockfile de uv (sin instalar: la licencia sale de PyPI) y Go con go-licenses en la
 # imagen del gate. Rust lo cubre cargo-deny con la misma lista, que sync.sh escribe en deny.toml.
 #
@@ -39,9 +39,9 @@ check() {
   fi
 }
 
-pnpm_licenses() {
+bun_licenses() {
   local directory="$1"
-  (cd "${directory}" && pnpm licenses list --json --prod) | python3 -I -c '
+  (cd "${directory}" && bun pm licenses --json --prod) | python3 -I -c '
 import json, sys
 for license_name, packages in json.load(sys.stdin).items():
     for package in packages:
@@ -51,10 +51,10 @@ for license_name, packages in json.load(sys.stdin).items():
 
 lockfile_owner() {
   local directory="$1"
-  while [[ "${directory}" != "${repo_dir}" && ! -f "${directory}/pnpm-lock.yaml" ]]; do
+  while [[ "${directory}" != "${repo_dir}" && ! -f "${directory}/bun.lock" ]]; do
     directory="$(dirname "${directory}")"
   done
-  if [[ -f "${directory}/pnpm-lock.yaml" ]]; then
+  if [[ -f "${directory}/bun.lock" ]]; then
     echo "${directory}"
   fi
 }
@@ -102,7 +102,7 @@ while read -r stack subdir _; do
       owner="$(lockfile_owner "${target}")"
       [[ -z "${owner}" || -n "${checked_lockfiles[${owner}]:-}" ]] && continue
       checked_lockfiles[${owner}]=1
-      check "pnpm en ${owner#"${repo_dir}"/}" pnpm_licenses "${owner}"
+      check "Node en ${owner#"${repo_dir}"/}" bun_licenses "${owner}"
       ;;
     python) check "Python en ${subdir:-.}" python_licenses "${target}" ;;
     go) check "Go en ${subdir:-.}" go_licenses "${target}" ;;
