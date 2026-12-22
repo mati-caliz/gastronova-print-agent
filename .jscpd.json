@@ -42,12 +42,14 @@
     "**/alembic/**",
     "**/drizzle/**",
     "**/*.standard.*",
-    "**/test-database.mts",
     "**/scripts/check-coverage.mjs",
+    "**/scripts/mutation-preload.mjs",
+    "**/scripts/mutation-runner.mjs",
     "**/scripts/run-tests.mjs",
     "**/scripts/test-changes.mjs",
     "**/scripts/test-coverage.mjs",
     "**/scripts/test-database.mjs",
+    "**/scripts/test-groups.mjs",
     "**/scripts/test-preload.mjs",
     "**/scripts/compile-executable.mjs",
     "**/scripts/compile-next.mjs",
@@ -71,7 +73,6 @@
     "**/internal/apicontract/**",
     "**/src/lib/assume-json-shape.ts",
     "**/src/lib/tenant-db.ts",
-    "**/src/lib/tenant-leak.ts",
-    "**/src/lib/test-database.d.ts"
+    "**/src/lib/tenant-leak.ts"
   ]
 }
