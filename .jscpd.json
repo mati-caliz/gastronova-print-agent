@@ -49,6 +49,7 @@
     "**/scripts/test-coverage.mjs",
     "**/scripts/test-database.mjs",
     "**/scripts/test-preload.mjs",
+    "**/scripts/compile-executable.mjs",
     "**/scripts/compile-next.mjs",
     "**/scripts/compile-package.mjs",
     "**/scripts/compile-server.mjs",
