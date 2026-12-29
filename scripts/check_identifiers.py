@@ -36,7 +36,6 @@ SKIPPED_PARTS = {
     "build",
     "out",
     ".next",
-    ".astro",
     "vendor",
     "fixtures",
     "migrations",
