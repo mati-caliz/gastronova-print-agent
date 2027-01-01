@@ -67,6 +67,7 @@ full_script() {
   cat <<GATE
     go mod verify
     go mod tidy -diff
+    go list -export -test -deps ./... >/dev/null
     golangci-lint fmt --diff
     golangci-lint run
     if [ -d scripts/layers ]; then
